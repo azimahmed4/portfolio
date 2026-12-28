@@ -1,295 +1,260 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azim Ahmed Portfolio</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <style>
-        /* এনিমেটেড গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড */
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-
-        body {
-            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1e3c72);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: white;
-            min-height: 100vh;
-            padding-bottom: 50px;
-        }
-
-        /* Header & Profile */
-        header {
-            text-align: center;
-            padding: 80px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .profile-container {
-            position: relative;
-            display: inline-block;
-        }
-
-        .profile-img {
-            width: 160px; height: 160px;
-            border-radius: 50%;
-            border: 4px solid #00d2ff;
-            box-shadow: 0 0 20px #00d2ff;
-            object-fit: cover;
-            transition: 0.5s;
-        }
-
-        .profile-img:hover {
-            transform: rotate(5deg) scale(1.1);
-            box-shadow: 0 0 40px #3a7bd5;
-        }
-
-        header h1 { margin-top: 15px; font-size: 2.5rem; letter-spacing: 2px; }
-        header p { color: #00d2ff; font-weight: 300; }
-
-        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-
-        /* Glassmorphism Cards */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(15px);
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: 0.4s;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        h2 { font-size: 1.8rem; margin-bottom: 20px; border-left: 5px solid #00d2ff; padding-left: 15px; }
-
-        /* Skills with Glow */
-        .skill-badge {
-            display: inline-block;
-            background: rgba(0, 210, 255, 0.2);
-            padding: 8px 20px;
-            border-radius: 50px;
-            margin: 5px;
-            font-size: 14px;
-            border: 1px solid #00d2ff;
-            transition: 0.3s;
-        }
-
-        .skill-badge:hover {
-            background: #00d2ff;
-            color: #000;
-            box-shadow: 0 0 15px #00d2ff;
-        }
-
-        /* Project UI */
-        .project-item {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            gap: 20px;
-            align-items: center;
-            padding: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .project-item:last-child { border-bottom: none; }
-
-        .project-thumb {
-            width: 100%; height: 100px;
-            border-radius: 12px;
-            object-fit: cover;
-            background: #444;
-        }
-
-        /* Neon Button */
-        .view-link {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 10px 25px;
-            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 12px;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.4);
-        }
-
-        .view-link:hover {
-            letter-spacing: 2px;
-            box-shadow: 0 0 30px #00d2ff;
-        }
-
-        footer { text-align: center; margin-top: 50px; opacity: 0.6; font-size: 14px; }
-
-        @media (max-width: 600px) {
-            .project-item { grid-template-columns: 1fr; text-align: center; }
-            .project-thumb { width: 150px; margin: 0 auto; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azim Ahmed Portfolio</title>
+  <meta name="description" content="MD AZIM AHMED - IT & Software Enthusiast. Web tools, Telegram bots and automation projects.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <div class="profile-container">
-        <img src="profile.jpg.jfif" alt="Profile" class="profile-img">
+  <!-- colorful background -->
+  <div class="bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- top navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="#home" class="brand">
+      <img src="logo.png" alt="Azim Ahmed logo" class="brand-logo">
+      <span>Azim Ahmed</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#tools">Projects</a>
+      <a href="#devhub">Dev Hub</a>
+      <a href="#bots">Telegram Bots</a>
+      <a href="#about">About Me</a>
+      <a href="#contact" class="nav-cta">Contact</a>
     </div>
-    <h1>MD AZIM AHMED</h1>
-    <p>IT & Software Enthusiast | Software Development | System Automation | Problem Solver</p>
-</header>
+  </nav>
 
-<div class="container">
+  <!-- hero section -->
+  <header class="hero" id="home">
+    <div class="hero-inner reveal">
+      <div class="profile-wrap">
+        <div class="profile-ring"></div>
+        <img src="profile.jpg.jfif" alt="MD AZIM AHMED" class="profile-img">
+        <span class="status-dot" title="Building in public"></span>
+      </div>
 
-    <section class="glass-card">
-        <h2> About me</h2>
-        <p>A professional with experience in technology and computer-based work. Skilled in software development, system automation, and digital tools. Interested in learning new technologies and solving problems.</p>
-    </section>
-    
-    <section class="glass-card">
-        <h2> Skills </h2>
-        <div class="skill-badge">HTML5</div>
-        <div class="skill-badge">CSS3</div>
-        <div class="skill-badge">JavaScript</div>
-        <div class="skill-badge">Web3 Development</div>
-        <div class="skill-badge">React.js</div>
-        <div class="skill-badge">Python Coding</div>
-        <div class="skill-badge">UI/UX Design</div>
-        <div class="skill-badge">Financial Analysis</div>
-        <div class="skill-badge">Ai</div>
-        <div class="skill-badge">Automation</div>
-        <div class="skill-badge">Microsoft PowerPoint</div>
-        <div class="skill-badge">Microsoft Word</div>
-        <div class="skill-badge">Microsoft Excel</div>
-        <div class="skill-badge">Adobe Photoshop</div>
-        <div class="skill-badge">Digital Marketing</div>
-        <div class="skill-badge">Online Community Management</div>
-    </section>
-<!-- WEB TOOLS & ECOSYSTEM -->
-    <section class="glass-card">
-        <h2> WEB TOOLS & ECOSYSTEM </h2>
+      <p class="hero-hello">Hello, I am</p>
+      <h1>MD <span class="gradient-text">AZIM AHMED</span></h1>
+      <p class="hero-role">I am a <span id="typedRole" class="typed"></span><span class="caret"></span></p>
+      <p class="hero-tagline">I build web tools, Telegram bots and automation systems, and I share the journey in public, one project at a time.</p>
 
-        <div class="project-item">
-            <img src="Typing-Master.jpg" alt="P1" class="project-thumb">
-            <div>
-                <h3>Typing Master</h3>
-                <p>Typing Master Pro is a browser-based Bangla & English typing practice platform with a gaming-style interface. It features multi-level gameplay, real-time WPM tracking, score system, and instant word feedback! all wrapped in a sleek dark neon UI with sound effects.</p>
-                <a href="https://azimahmed4.github.io/Typing-Master/" target="_blank" class="view-link">Visit Now</a>
-            </div>
+      <div class="hero-buttons">
+        <a href="#tools" class="btn btn-primary">View My Projects</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+
+      <!-- quick numbers -->
+      <div class="stats">
+        <div class="stat">
+          <strong><span class="count-up" data-target="7">0</span>+</strong>
+          <span>Live Projects</span>
         </div>
-        
-        <div class="project-item">
-            <img src="QuickCode.png" alt="P1" class="project-thumb">
-            <div>
-                <h3>QuickCode Pro</h3>
-                <p>A professional tool to generate custom QR and Barcodes. Features include live color customization, instant JPEG downloads, and a batch export option to save multiple codes as a serial-numbered ZIP file.</p>
-                <a href="https://azimahmed4.github.io/QuickCode-Pro-UI/" target="_blank" class="view-link">Visit Now</a>
-            </div>
+        <div class="stat">
+          <strong><span class="count-up" data-target="4">0</span></strong>
+          <span>Web Tools</span>
         </div>
+        <div class="stat">
+          <strong><span class="count-up" data-target="2">0</span></strong>
+          <span>Telegram Bots</span>
+        </div>
+        <div class="stat">
+          <strong><span class="count-up" data-target="16">0</span>+</strong>
+          <span>Skills</span>
+        </div>
+      </div>
+    </div>
 
-        <div class="project-item">
-            <img src="NameGen.png" alt="P1" class="project-thumb">
-            <div>
-                <h3>NameGen Pro</h3>
-                <p>A sleek, professional identity generator that creates random names based on gender preferences. Built with a modern UI, it features a one-click copy function and a real-time activity history to keep track of generated names.</p>
-                <a href="https://azimahmed4.github.io/NameGenPro/" target="_blank" class="view-link">Visit Now</a>
-            </div>
-        </div>
+    <a href="#tools" class="scroll-hint" aria-label="Scroll down">
+      <span class="mouse"><span class="wheel"></span></span>
+    </a>
+  </header>
 
-        <div class="project-item">
-            <img src="TapMission.png" alt="TapMission" class="project-thumb">
-            <div>
-                <h3>TapMission</h3>
-                <p>A simple tap counter with missions. Tap the circle or press the button to count, complete targets from 10 to 1000, and get a Mission Completed celebration with sound and confetti. Includes +1/+5/+10 steps, hold to count fast, and session stats.</p>
-                <a href="https://azimahmed4.github.io/TapMission/" target="_blank" class="view-link">Visit Now</a>
-            </div>
-        </div>
+  <main class="container">
+
+    <!-- web tools -->
+    <section class="glass-card reveal" id="tools">
+      <h2>Web tools I built</h2>
+      <div class="project-grid">
+
+        <article class="project-card tilt">
+          <div class="thumb-wrap">
+            <img src="Typing-Master.jpg" alt="Typing Master" class="project-thumb" loading="lazy">
+            <span class="card-tag">Web Tool</span>
+          </div>
+          <div class="card-body">
+            <h3>Typing Master</h3>
+            <p>Typing Master Pro is a browser-based Bangla &amp; English typing practice platform with a gaming-style interface. It features multi-level gameplay, real-time WPM tracking, score system, and instant word feedback! all wrapped in a sleek dark neon UI with sound effects.</p>
+            <a href="https://azimahmed4.github.io/Typing-Master/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card tilt">
+          <div class="thumb-wrap">
+            <img src="QuickCode.png" alt="QuickCode Pro" class="project-thumb" loading="lazy">
+            <span class="card-tag">Web Tool</span>
+          </div>
+          <div class="card-body">
+            <h3>QuickCode Pro</h3>
+            <p>A professional tool to generate custom QR and Barcodes. Features include live color customization, instant JPEG downloads, and a batch export option to save multiple codes as a serial-numbered ZIP file.</p>
+            <a href="https://azimahmed4.github.io/QuickCode-Pro-UI/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card tilt">
+          <div class="thumb-wrap">
+            <img src="NameGen.png" alt="NameGen Pro" class="project-thumb" loading="lazy">
+            <span class="card-tag">Web Tool</span>
+          </div>
+          <div class="card-body">
+            <h3>NameGen Pro</h3>
+            <p>A sleek, professional identity generator that creates random names based on gender preferences. Built with a modern UI, it features a one-click copy function and a real-time activity history to keep track of generated names.</p>
+            <a href="https://azimahmed4.github.io/NameGenPro/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card tilt">
+          <div class="thumb-wrap">
+            <img src="TapMission.png" alt="TapMission" class="project-thumb" loading="lazy">
+            <span class="card-tag tag-new">New</span>
+          </div>
+          <div class="card-body">
+            <h3>TapMission</h3>
+            <p>A simple tap counter with missions. Tap the circle or press the button to count, complete targets from 10 to 1000, and get a Mission Completed celebration with sound and confetti. Includes +1/+5/+10 steps, hold to count fast, and session stats.</p>
+            <a href="https://azimahmed4.github.io/TapMission/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
         <!-- NEW ADD -->
 
-    </section>
-    
-<!-- Dev Hub -->
-    
-    <section class="glass-card">
-        <h2> Dev Hub </h2>
-        
-        <div class="project-item">
-            <img src="TG.jpg" alt="P2" class="project-thumb">
-            <div>
-                <h3>Azim Ahmed — Dev Hub</h3>
-                <p>The central development hub for all my Telegram bots, automation systems, and ongoing projects. Follow this channel to get the latest updates, release notes, and direct access links to my live builds</p>
-                <a href="https://t.me/azimahmed_dev" target="_blank" class="view-link">Visit Now</a>
-            </div>
-        </div>
-
-  <!-- NEW ADD -->
-        
-
+      </div>
     </section>
 
-    <!-- TELEGRAM BOTS & AUTOMATION St -->
+    <!-- dev hub -->
+    <section class="glass-card reveal" id="devhub">
+      <h2>My Dev Hub</h2>
+      <div class="project-grid">
 
-     <section class="glass-card">
-        <h2> TELEGRAM BOTS & AUTOMATION </h2>
-        
-        <div class="project-item">
-            <img src="p1.png" alt="P3" class="project-thumb">
-            <div>
-                <h3>OmniSub Store </h3>
-                <p>An automated Telegram bot built to deliver digital services, VPN subscriptions, proxy packages, AI access, and software licenses smoothly.</p>
-                <a href="https://t.me/OmniSubBot" target="_blank" class="view-link">Visit Now</a>
-            </div>
-        </div>
+        <article class="project-card tilt">
+          <div class="thumb-wrap">
+            <img src="TG.jpg" alt="Azim Ahmed — Dev Hub" class="project-thumb" loading="lazy">
+            <span class="card-tag">Community</span>
+          </div>
+          <div class="card-body">
+            <h3>Azim Ahmed — Dev Hub</h3>
+            <p>The central development hub for all my Telegram bots, automation systems, and ongoing projects. Follow this channel to get the latest updates, release notes, and direct access links to my live builds</p>
+            <a href="https://t.me/azimahmed_dev" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
-  <!-- NEW -->
-         
-         <div class="project-item">
-            <img src="p1.png" alt="P3" class="project-thumb">
-            <div>
-                <h3>TikSaveHD</h3>
-                <p> A fast Telegram bot built to download TikTok videos and audio tracks cleanly with automated message cleanup to keep chats clutter-free.</p>
-                <a href="https://t.me/TikSaveHD_bot" target="_blank" class="view-link">Visit Now</a>
-            </div>
-        </div>
+        <!-- NEW ADD -->
 
-  <!-- NEW ADD -->
-        
-
+      </div>
     </section>
 
-<!-- TELEGRAM BOTS & AUTOMATION End -->
+    <!-- telegram bots -->
+    <section class="glass-card reveal" id="bots">
+      <h2>Telegram bots I built</h2>
+      <div class="project-grid">
 
+        <article class="project-card tilt">
+          <div class="thumb-wrap">
+            <img src="p1.png" alt="OmniSub Store" class="project-thumb" loading="lazy">
+            <span class="card-tag">Telegram Bot</span>
+          </div>
+          <div class="card-body">
+            <h3>OmniSub Store</h3>
+            <p>An automated Telegram bot built to deliver digital services, VPN subscriptions, proxy packages, AI access, and software licenses smoothly.</p>
+            <a href="https://t.me/OmniSubBot" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
-    <section class="glass-card">
-        <h2>Contact info</h2>
-        <p>📧 Email: ajimofficalbd@gmail.com</p>
-        <p>📱 WhatsApp: +8801308618044</p>
-        <p>💬Telegram: @AjimAhmed</p>
-        
+        <article class="project-card tilt">
+          <div class="thumb-wrap">
+            <img src="p1.png" alt="TikSaveHD" class="project-thumb" loading="lazy">
+            <span class="card-tag">Telegram Bot</span>
+          </div>
+          <div class="card-body">
+            <h3>TikSaveHD</h3>
+            <p>A fast Telegram bot built to download TikTok videos and audio tracks cleanly with automated message cleanup to keep chats clutter-free.</p>
+            <a href="https://t.me/TikSaveHD_bot" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <!-- NEW ADD -->
+
+      </div>
     </section>
 
-</div>
+    <!-- about -->
+    <section class="glass-card reveal" id="about">
+      <h2>A bit about me</h2>
+      <p class="about-text">I work with technology and computers every day. I build software, automation systems and digital tools, and I enjoy learning new technologies and solving real problems with them. Everything on this page is something I built and shipped myself.</p>
+    </section>
 
-<footer>
-    &copy; 2026 | Developed by Azim Ahmed
-</footer>
+    <!-- skills -->
+    <section class="glass-card reveal" id="skills">
+      <h2>Tools I work with</h2>
+      <div class="skills">
+        <span class="skill-badge">HTML5</span>
+        <span class="skill-badge">CSS3</span>
+        <span class="skill-badge">JavaScript</span>
+        <span class="skill-badge">Web3 Development</span>
+        <span class="skill-badge">React.js</span>
+        <span class="skill-badge">Python Coding</span>
+        <span class="skill-badge">UI/UX Design</span>
+        <span class="skill-badge">Financial Analysis</span>
+        <span class="skill-badge">AI</span>
+        <span class="skill-badge">Automation</span>
+        <span class="skill-badge">Microsoft PowerPoint</span>
+        <span class="skill-badge">Microsoft Word</span>
+        <span class="skill-badge">Microsoft Excel</span>
+        <span class="skill-badge">Adobe Photoshop</span>
+        <span class="skill-badge">Digital Marketing</span>
+        <span class="skill-badge">Online Community Management</span>
+      </div>
+    </section>
 
+    <!-- contact -->
+    <section class="glass-card reveal" id="contact">
+      <h2>Let's connect</h2>
+      <div class="contact-grid">
+        <a class="contact-item" href="mailto:ajimofficalbd@gmail.com">
+          <span><small>Email</small>ajimofficalbd@gmail.com</span>
+        </a>
+        <a class="contact-item" href="https://wa.me/8801308618044" target="_blank" rel="noopener">
+          <span><small>WhatsApp</small>+8801308618044</span>
+        </a>
+        <a class="contact-item" href="https://t.me/AjimAhmed" target="_blank" rel="noopener">
+          <span><small>Telegram</small>@AjimAhmed</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 | Developed by Azim Ahmed</p>
+  </footer>
+
+  <button id="topBtn" type="button" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
 </body>
 </html>
-
-
-
-
