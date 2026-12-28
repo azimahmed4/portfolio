@@ -8,7 +8,15 @@
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600&family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // remember the dawn or night choice from the last visit
+    try {
+      if (localStorage.getItem("azim-theme") === "dawn") {
+        document.documentElement.setAttribute("data-theme", "dawn");
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,9 +37,16 @@
       <img src="logo.png" alt="Azim Ahmed logo" class="brand-logo">
       <span>Azim Ahmed</span>
     </a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to village dawn" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg>
+        <span id="themeLabel">Dawn</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
     <div class="nav-links" id="navLinks">
       <a href="#tools">Projects</a>
       <a href="#devhub">Dev Hub</a>
@@ -43,6 +58,39 @@
 
   <!-- hero section -->
   <header class="hero" id="home">
+    <!-- village night scene behind the hero -->
+    <div class="stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+    <svg class="village" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path class="village-hill" d="M0 150 Q 240 105 480 138 T 960 128 T 1440 142 V220 H0 Z"></path>
+      <g class="village-houses">
+        <path d="M90 168 v-42 l34-24 34 24 v42 Z"></path>
+        <path d="M300 174 v-34 l28-20 28 20 v34 Z"></path>
+        <path d="M1080 172 v-40 l32-23 32 23 v40 Z"></path>
+        <path d="M1270 176 v-32 l26-19 26 19 v32 Z"></path>
+      </g>
+      <g class="village-trees">
+        <path d="M215 176 l16-58 16 58 Z M228 176 v-34 h6 v34 Z"></path>
+        <path d="M690 180 l18-66 18 66 Z M705 180 v-38 h6 v38 Z"></path>
+        <path d="M1210 178 l15-54 15 54 Z M1222 178 v-32 h6 v32 Z"></path>
+      </g>
+      <g class="village-windows">
+        <rect x="112" y="140" width="9" height="12"></rect>
+        <rect x="136" y="140" width="9" height="12"></rect>
+        <rect x="320" y="148" width="8" height="10"></rect>
+        <rect x="1102" y="142" width="9" height="12"></rect>
+        <rect x="1124" y="142" width="9" height="12"></rect>
+        <rect x="1290" y="150" width="8" height="10"></rect>
+      </g>
+      <ellipse class="village-pond" cx="720" cy="204" rx="430" ry="13"></ellipse>
+      <g class="village-reflections">
+        <rect x="112" y="196" width="26" height="3"></rect>
+        <rect x="318" y="200" width="20" height="3"></rect>
+        <rect x="1100" y="196" width="28" height="3"></rect>
+        <rect x="1288" y="200" width="18" height="3"></rect>
+      </g>
+    </svg>
     <div class="hero-inner reveal">
       <div class="profile-wrap">
         <div class="profile-ring"></div>
@@ -50,6 +98,7 @@
         <span class="status-dot" title="Building in public"></span>
       </div>
 
+      <p class="hero-greeting" id="dhakaGreeting" lang="bn">শুভ সন্ধ্যা <span>(Good evening from Dhaka)</span></p>
       <p class="hero-hello">Hello, I am</p>
       <h1>MD <span class="gradient-text">AZIM AHMED</span></h1>
       <p class="hero-role">I am a <span id="typedRole" class="typed"></span><span class="caret"></span></p>
@@ -101,6 +150,8 @@
           <div class="card-body">
             <h3>Typing Master</h3>
             <p>Typing Master Pro is a browser-based Bangla &amp; English typing practice platform with a gaming-style interface. It features multi-level gameplay, real-time WPM tracking, score system, and instant word feedback! all wrapped in a sleek dark neon UI with sound effects.</p>
+            <button class="story-btn" type="button" aria-expanded="false">The story</button>
+            <div class="story" hidden><p>I wanted typing practice in Bangla and English to feel less like homework. So I gave it levels, a score and live WPM feedback, so every round feels like a small game you want to beat.</p></div>
             <a href="https://azimahmed4.github.io/Typing-Master/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -113,6 +164,8 @@
           <div class="card-body">
             <h3>QuickCode Pro</h3>
             <p>A professional tool to generate custom QR and Barcodes. Features include live color customization, instant JPEG downloads, and a batch export option to save multiple codes as a serial-numbered ZIP file.</p>
+            <button class="story-btn" type="button" aria-expanded="false">The story</button>
+            <div class="story" hidden><p>I kept needing QR codes and barcodes quickly, with my own colours. I built this so I can make one, download it as a JPEG, or export a whole batch as a numbered ZIP in one go.</p></div>
             <a href="https://azimahmed4.github.io/QuickCode-Pro-UI/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -125,6 +178,8 @@
           <div class="card-body">
             <h3>NameGen Pro</h3>
             <p>A sleek, professional identity generator that creates random names based on gender preferences. Built with a modern UI, it features a one-click copy function and a real-time activity history to keep track of generated names.</p>
+            <button class="story-btn" type="button" aria-expanded="false">The story</button>
+            <div class="story" hidden><p>Picking a good name can take longer than building the thing itself. I made a small generator with one-click copy and a history list, so good names never get lost.</p></div>
             <a href="https://azimahmed4.github.io/NameGenPro/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -137,6 +192,18 @@
           <div class="card-body">
             <h3>TapMission</h3>
             <p>A simple tap counter with missions. Tap the circle or press the button to count, complete targets from 10 to 1000, and get a Mission Completed celebration with sound and confetti. Includes +1/+5/+10 steps, hold to count fast, and session stats.</p>
+            <div class="mini-demo">
+              <button class="demo-circle" id="demoCircle" type="button" aria-label="Tap to count">
+                <span id="demoCount">0</span>
+              </button>
+              <div class="demo-side">
+                <p class="demo-title">Try it here</p>
+                <p class="demo-status" id="demoStatus">Tap the circle. Mission: reach 10.</p>
+                <button class="demo-reset" id="demoReset" type="button">Reset</button>
+              </div>
+            </div>
+            <button class="story-btn" type="button" aria-expanded="false">The story</button>
+            <div class="story" hidden><p>A plain counter felt boring, so I turned counting into missions. Each target gives you a reason to keep tapping, and finishing one earns a small celebration.</p></div>
             <a href="https://azimahmed4.github.io/TapMission/" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -159,6 +226,8 @@
           <div class="card-body">
             <h3>Azim Ahmed — Dev Hub</h3>
             <p>The central development hub for all my Telegram bots, automation systems, and ongoing projects. Follow this channel to get the latest updates, release notes, and direct access links to my live builds</p>
+            <button class="story-btn" type="button" aria-expanded="false">The story</button>
+            <div class="story" hidden><p>My projects were scattered in different places, so I made one home for them. This channel is where new builds, updates and direct links go first.</p></div>
             <a href="https://t.me/azimahmed_dev" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -181,6 +250,8 @@
           <div class="card-body">
             <h3>OmniSub Store</h3>
             <p>An automated Telegram bot built to deliver digital services, VPN subscriptions, proxy packages, AI access, and software licenses smoothly.</p>
+            <button class="story-btn" type="button" aria-expanded="false">The story</button>
+            <div class="story" hidden><p>Delivering digital services by hand is slow and repetitive. I built this bot to handle subscriptions, packages and licenses smoothly inside Telegram.</p></div>
             <a href="https://t.me/OmniSubBot" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -193,6 +264,8 @@
           <div class="card-body">
             <h3>TikSaveHD</h3>
             <p>A fast Telegram bot built to download TikTok videos and audio tracks cleanly with automated message cleanup to keep chats clutter-free.</p>
+            <button class="story-btn" type="button" aria-expanded="false">The story</button>
+            <div class="story" hidden><p>Saving a TikTok video or its audio should be one tap, not a mess. I built this bot to fetch them cleanly and tidy up the chat afterwards.</p></div>
             <a href="https://t.me/TikSaveHD_bot" target="_blank" rel="noopener" class="view-link">Visit Now <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -206,6 +279,10 @@
     <section class="glass-card reveal" id="about">
       <h2>A bit about me</h2>
       <p class="about-text">I work with technology and computers every day. I build software, automation systems and digital tools, and I enjoy learning new technologies and solving real problems with them. Everything on this page is something I built and shipped myself.</p>
+      <div class="hand-note">
+        <p>Most of these projects started as a small idea late at night. I build them one by one, learn something new each time, and leave them here for anyone who finds them useful.</p>
+        <p class="hand-sign">- Azim</p>
+      </div>
     </section>
 
     <!-- skills -->
@@ -250,10 +327,26 @@
   </main>
 
   <footer>
+    <p class="footer-line">Built at night, one project at a time.</p>
     <p>&copy; 2026 | Developed by Azim Ahmed</p>
   </footer>
 
   <button id="topBtn" type="button" aria-label="Back to top">↑</button>
+
+  <!-- hidden terminal, type "azim" anywhere to open it -->
+  <div class="terminal-wrap" id="terminalWrap" hidden>
+    <div class="terminal" role="dialog" aria-modal="true" aria-label="Azim terminal">
+      <div class="terminal-head">
+        <span>azim@portfolio</span>
+        <button id="terminalClose" type="button" aria-label="Close terminal">Close</button>
+      </div>
+      <div class="terminal-body" id="terminalBody"></div>
+      <form class="terminal-form" id="terminalForm">
+        <label for="terminalInput">&gt;</label>
+        <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type help">
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
